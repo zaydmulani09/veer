@@ -1,0 +1,24 @@
+# Example veer configuration. Pass with: veer diff a.json b.json --config examples/veer.toml
+# Every field is optional; the values below are the defaults unless noted.
+
+# Similarity at/above which two aligned steps (with equal metadata) are "equal".
+equal_threshold = 0.999
+# Minimum similarity to pair two steps at all; below this they are reported as
+# a delete + insert rather than a change.
+align_floor = 0.4
+
+[normalizer]
+canonicalize_json = true       # sort JSON object keys inside `args`
+trim_whitespace = true         # trim leading/trailing whitespace in `content`
+collapse_whitespace = false    # collapse internal whitespace runs to one space
+lowercase = false              # lowercase `content` before comparing
+round_numbers = 2              # round floats in `args` to N decimals (comment out to disable)
+drop_meta = ["request_id", "trace_id", "tool_call_id"]  # metadata keys to ignore
+mask = ["uuid", "timestamp"]   # built-in maskers: uuid | timestamp | email | hex | number
+mask_meta = false              # also apply maskers to string values inside metadata
+
+[weights]
+role = 1.0
+name = 2.0
+content = 3.0
+args = 3.0

@@ -1,0 +1,35 @@
+[
+  { "role": "system", "content": "You are a helpful weather assistant." },
+  { "role": "user", "content": "What's the weather in Paris right now?" },
+  {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+      {
+        "id": "call_9f8e7d6c",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"units\": \"fahrenheit\", \"city\": \"Paris\"}"
+        }
+      }
+    ]
+  },
+  { "role": "tool", "tool_call_id": "call_9f8e7d6c", "content": "64F, partly cloudy" },
+  {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+      {
+        "id": "call_2a3b4c5d",
+        "type": "function",
+        "function": {
+          "name": "get_air_quality",
+          "arguments": "{\"city\": \"Paris\"}"
+        }
+      }
+    ]
+  },
+  { "role": "tool", "tool_call_id": "call_2a3b4c5d", "content": "AQI 42, good" },
+  { "role": "assistant", "content": "It's currently 64°F and partly cloudy in Paris, with good air quality." }
+]
