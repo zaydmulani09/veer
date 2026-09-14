@@ -10,6 +10,7 @@
 
 pub mod error;
 pub mod model;
+pub mod similarity;
 
 pub use error::{Error, Result};
 pub use model::{Step, StepKind, Trace};
