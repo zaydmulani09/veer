@@ -11,6 +11,7 @@
 pub mod align;
 pub mod config;
 pub mod error;
+pub mod import;
 pub mod model;
 pub mod normalize;
 pub mod similarity;
