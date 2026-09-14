@@ -10,6 +10,7 @@
 
 pub mod error;
 pub mod model;
+pub mod normalize;
 pub mod similarity;
 
 pub use error::{Error, Result};
