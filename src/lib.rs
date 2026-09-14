@@ -14,6 +14,7 @@ pub mod error;
 pub mod import;
 pub mod model;
 pub mod normalize;
+pub mod report;
 pub mod similarity;
 
 pub use error::{Error, Result};
