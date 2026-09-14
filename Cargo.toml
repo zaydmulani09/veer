@@ -1,0 +1,53 @@
+[package]
+name = "veer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Semantic diff engine for LLM and agent execution traces — find exactly where two runs veer apart."
+authors = ["Zayd Mulani <zaydmulani@gmail.com>"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/zaydmulani09/veer"
+homepage = "https://github.com/zaydmulani09/veer"
+documentation = "https://docs.rs/veer"
+keywords = ["llm", "agent", "diff", "trace", "testing"]
+categories = ["development-tools", "development-tools::testing", "command-line-utilities"]
+exclude = ["/.github", "/tests/fixtures/*.snap"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+# CLI-only dependencies
+clap = { version = "4.5", features = ["derive"], optional = true }
+anyhow = { version = "1", optional = true }
+toml = { version = "0.8", optional = true }
+
+[features]
+default = ["cli"]
+# The command-line front-end. Disable (`default-features = false`) to depend on
+# the library alone with a minimal dependency footprint.
+cli = ["dep:clap", "dep:anyhow", "dep:toml"]
+
+[[bin]]
+name = "veer"
+required-features = ["cli"]
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+criterion = "0.5"
+
+[[bench]]
+name = "align"
+harness = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
