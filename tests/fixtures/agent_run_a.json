@@ -1,0 +1,13 @@
+{
+  "steps": [
+    { "kind": "message", "role": "user", "content": "Book me a table for 2 tonight." },
+    { "kind": "tool_call", "role": "assistant", "name": "search_restaurants",
+      "args": { "party_size": 2, "when": "tonight" } },
+    { "kind": "tool_result", "role": "tool", "name": "search_restaurants",
+      "content": "Found: Osteria, Kappo, Bar Nour",
+      "meta": { "request_id": "req_0001" } },
+    { "kind": "tool_call", "role": "assistant", "name": "reserve",
+      "args": { "restaurant": "Osteria", "party_size": 2 } },
+    { "kind": "message", "role": "assistant", "content": "Booked Osteria for 2 tonight." }
+  ]
+}
