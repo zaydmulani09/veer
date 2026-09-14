@@ -8,6 +8,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod align;
 pub mod config;
 pub mod error;
 pub mod model;
