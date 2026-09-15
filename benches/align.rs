@@ -7,9 +7,9 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 use serde_json::json;
 use std::hint::black_box;
-use veer::align::align;
-use veer::config::Config;
-use veer::model::{Step, StepKind, Trace};
+use veerdiff::align::align;
+use veerdiff::config::Config;
+use veerdiff::model::{Step, StepKind, Trace};
 
 /// Build a synthetic trace of `n` alternating message / tool-call steps.
 fn synthetic(n: usize, salt: &str) -> Trace {

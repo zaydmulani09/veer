@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 
-use veer::config::Config;
-use veer::import::{Format, import_str};
-use veer::normalize::Normalizer;
-use veer::{Trace, diff};
+use veerdiff::config::Config;
+use veerdiff::import::{Format, import_str};
+use veerdiff::normalize::Normalizer;
+use veerdiff::{Trace, diff};
 
 fn fixture(name: &str) -> Trace {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
@@ -58,7 +58,7 @@ fn keeping_the_request_id_surfaces_it_as_a_change() {
         .ops
         .iter()
         .filter_map(|op| match op {
-            veer::Op::Change { fields, .. } => Some(fields),
+            veerdiff::Op::Change { fields, .. } => Some(fields),
             _ => None,
         })
         .flatten()

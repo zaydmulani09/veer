@@ -3,8 +3,8 @@
 **A semantic diff engine for LLM & agent execution traces — find exactly where two runs veer apart.**
 
 [![CI](https://github.com/zaydmulani09/veer/actions/workflows/ci.yml/badge.svg)](https://github.com/zaydmulani09/veer/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/veer.svg)](https://crates.io/crates/veer)
-[![docs.rs](https://img.shields.io/docsrs/veer)](https://docs.rs/veer)
+[![crates.io](https://img.shields.io/crates/v/veerdiff.svg)](https://crates.io/crates/veerdiff)
+[![docs.rs](https://img.shields.io/docsrs/veerdiff)](https://docs.rs/veerdiff)
 [![license](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](#license)
 
 ---
@@ -41,13 +41,13 @@ Notice what it *didn't* flag: the `get_weather` arguments were `{"city","units"}
 - **Noise-aware.** A configurable normalization pass masks volatile substrings (UUIDs, timestamps, emails, hashes), canonicalizes JSON key order, rounds floats, and drops metadata keys — *before* comparison.
 - **Format-agnostic.** Imports OpenAI chat-completions, Anthropic Messages (including content blocks), and a native schema, all onto one normalized model, so you can even diff a run recorded by two different SDKs.
 - **CI-ready.** `--check` turns "did behaviour drift?" into an exit code. `--format json` gives tooling a structured diff.
-- **A library first.** The CLI is a thin shell over a typed Rust API (`veer::diff`); the library has three small dependencies and no unsafe code.
+- **A library first.** The CLI is a thin shell over a typed Rust API (`veerdiff::diff`); the library has three small dependencies and no unsafe code.
 
 ## Install
 
 ```bash
-# from crates.io (CLI)
-cargo install veer
+# from crates.io (installs the `veer` command)
+cargo install veerdiff
 
 # or build from source
 git clone https://github.com/zaydmulani09/veer
@@ -55,13 +55,13 @@ cd veer
 cargo build --release   # binary at target/release/veer
 ```
 
-As a library:
+As a library (the crate is `veerdiff`; it imports as `veerdiff`):
 
 ```toml
 [dependencies]
-veer = "0.1"
+veerdiff = "0.1"
 # library-only, no CLI deps:
-# veer = { version = "0.1", default-features = false }
+# veerdiff = { version = "0.1", default-features = false }
 ```
 
 ## CLI usage
@@ -97,8 +97,8 @@ veer diff golden.json candidate.json --check --threshold 0.95 --mask uuid --mask
 ## Library usage
 
 ```rust
-use veer::{Config, diff};
-use veer::model::{Step, StepKind, Trace};
+use veerdiff::{Config, diff};
+use veerdiff::model::{Step, StepKind, Trace};
 use serde_json::json;
 
 let before = Trace::from_steps(vec![
@@ -121,7 +121,7 @@ assert!(!d.is_identical());
 Importing provider traces:
 
 ```rust
-use veer::import::{import_str, Format};
+use veerdiff::import::{import_str, Format};
 
 let a = import_str(&std::fs::read_to_string("run_a.json")?, Format::Auto)?;
 let b = import_str(&std::fs::read_to_string("run_b.json")?, Format::Auto)?;

@@ -3,9 +3,9 @@
 //! Run with: `cargo run --example programmatic`
 
 use serde_json::json;
-use veer::model::{Step, StepKind, Trace};
-use veer::report::{RenderOptions, ReportFormat, render};
-use veer::{Config, diff_normalized};
+use veerdiff::model::{Step, StepKind, Trace};
+use veerdiff::report::{RenderOptions, ReportFormat, render};
+use veerdiff::{Config, diff_normalized};
 
 fn main() {
     let before = Trace::from_steps(vec![

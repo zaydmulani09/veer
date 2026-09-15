@@ -1,5 +1,5 @@
 [package]
-name = "veer"
+name = "veerdiff"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
@@ -9,7 +9,7 @@ license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/zaydmulani09/veer"
 homepage = "https://github.com/zaydmulani09/veer"
-documentation = "https://docs.rs/veer"
+documentation = "https://docs.rs/veerdiff"
 keywords = ["llm", "agent", "diff", "trace", "testing"]
 categories = ["development-tools", "development-tools::testing", "command-line-utilities"]
 exclude = ["/.github", "/tests/fixtures/*.snap"]
@@ -32,6 +32,7 @@ cli = ["dep:clap", "dep:anyhow", "dep:toml"]
 
 [[bin]]
 name = "veer"
+path = "src/main.rs"
 required-features = ["cli"]
 
 [dev-dependencies]

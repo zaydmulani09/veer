@@ -15,8 +15,8 @@
 //! ## Quick start
 //!
 //! ```
-//! use veer::{Config, diff};
-//! use veer::model::{Step, StepKind, Trace};
+//! use veerdiff::{Config, diff};
+//! use veerdiff::model::{Step, StepKind, Trace};
 //! use serde_json::json;
 //!
 //! let before = Trace::from_steps(vec![
@@ -38,7 +38,7 @@
 //! ## Importing provider traces
 //!
 //! ```
-//! use veer::{Config, import, diff};
+//! use veerdiff::{Config, import, diff};
 //!
 //! let a = import::import_str(r#"[{"role":"user","content":"hi"}]"#, import::Format::Auto).unwrap();
 //! let b = import::import_str(r#"[{"role":"user","content":"hi there"}]"#, import::Format::Auto).unwrap();
@@ -69,7 +69,7 @@ pub use model::{Step, StepKind, Trace};
 /// [`align::align`] instead:
 ///
 /// ```
-/// use veer::{Config, align, model::{Step, StepKind, Trace}};
+/// use veerdiff::{Config, align, model::{Step, StepKind, Trace}};
 ///
 /// let cfg = Config::default();
 /// let mut a = Trace::from_steps(vec![Step::new(StepKind::Message).with_content("  hi ")]);

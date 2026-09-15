@@ -7,10 +7,10 @@ use std::process::ExitCode;
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand, ValueEnum};
 
-use veer::config::Config;
-use veer::import::{self, Format};
-use veer::normalize::Mask;
-use veer::report::{RenderOptions, ReportFormat, render};
+use veerdiff::config::Config;
+use veerdiff::import::{self, Format};
+use veerdiff::normalize::Mask;
+use veerdiff::report::{RenderOptions, ReportFormat, render};
 
 #[derive(Parser)]
 #[command(
@@ -142,7 +142,7 @@ fn run_diff(args: DiffArgs) -> Result<ExitCode> {
     let a = read_trace(&args.a, format)?;
     let b = read_trace(&args.b, format)?;
 
-    let (diff, na, nb) = veer::diff_normalized(a, b, &cfg);
+    let (diff, na, nb) = veerdiff::diff_normalized(a, b, &cfg);
 
     let color = match args.color {
         ColorChoice::Always => true,
@@ -185,7 +185,7 @@ fn run_show(args: ShowArgs) -> Result<()> {
     Ok(())
 }
 
-fn read_trace(path: &Path, format: Format) -> Result<veer::Trace> {
+fn read_trace(path: &Path, format: Format) -> Result<veerdiff::Trace> {
     let text =
         std::fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
     import::import_str(&text, format)
