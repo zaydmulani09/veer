@@ -1,6 +1,6 @@
 # veer
 
-**A semantic diff engine for LLM & agent execution traces — find exactly where two runs veer apart.**
+Finds the step where two LLM or agent runs veer apart.
 
 [![CI](https://github.com/zaydmulani09/veer/actions/workflows/ci.yml/badge.svg)](https://github.com/zaydmulani09/veer/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/veerdiff.svg)](https://crates.io/crates/veerdiff)
@@ -11,7 +11,7 @@
 
 You change a prompt, upgrade a model, or edit a tool, and your agent starts behaving differently. Which step actually changed? `diff`, `jq`, and snapshot tests are almost useless here: two runs of the same agent are never byte-identical. Request ids and timestamps churn, JSON keys come back in a different order, whitespace drifts, and "the same" tool call is rarely character-for-character equal.
 
-`veer` diffs runs the way you actually reason about them — as an **ordered sequence of steps** (messages, tool calls, tool results) — and tells you where they *meaningfully* diverge, ignoring the noise.
+`veer` diffs runs as an **ordered sequence of steps** (messages, tool calls, tool results) and tells you where they *meaningfully* diverge, ignoring the noise.
 
 ```console
 $ veer diff before.json after.json
@@ -31,14 +31,14 @@ first divergence at op 2
         content: It's currently [-18°C-] {+64°F+} and partly cloudy in [-Paris.-] {+Paris,+} {+with+} {+good+} {+air+} {+quality.+}
 ```
 
-Notice what it *didn't* flag: the `get_weather` arguments were `{"city","units"}` in one run and `{"units","city"}` in the other — reordered keys, not a real change — so only the `units` value shows up.
+Notice what it *didn't* flag: the `get_weather` arguments were `{"city","units"}` in one run and `{"units","city"}` in the other. Only the key order changed, so only the `units` value shows up.
 
 ## Why it's different
 
-`veer` is not a JSON differ with agent branding. Its core is an **alignment** algorithm: it pairs each step in run A with its closest counterpart in run B using an edit-distance dynamic program whose substitution cost is a *semantic similarity score*, not equality. That is what lets it say "these two tool calls are the same call with one changed argument" instead of "everything after step 3 is different."
+The core of `veer` is an **alignment** algorithm: it pairs each step in run A with its closest counterpart in run B using an edit-distance dynamic program whose substitution cost is a *semantic similarity score*, not equality. That is what lets it say "these two tool calls are the same call with one changed argument" instead of "everything after step 3 is different."
 
 - **Structural, not textual.** Steps are aligned; inserted/removed/changed/equal steps are reported as an edit script, with the first real divergence called out.
-- **Noise-aware.** A configurable normalization pass masks volatile substrings (UUIDs, timestamps, emails, hashes), canonicalizes JSON key order, rounds floats, and drops metadata keys — *before* comparison.
+- **Noise-aware.** A configurable normalization pass masks volatile substrings (UUIDs, timestamps, emails, hashes), canonicalizes JSON key order, rounds floats, and drops metadata keys, all *before* comparison.
 - **Format-agnostic.** Imports OpenAI chat-completions, Anthropic Messages (including content blocks), and a native schema, all onto one normalized model, so you can even diff a run recorded by two different SDKs.
 - **CI-ready.** `--check` turns "did behaviour drift?" into an exit code. `--format json` gives tooling a structured diff.
 - **A library first.** The CLI is a thin shell over a typed Rust API (`veerdiff::diff`); the library has three small dependencies and no unsafe code.
@@ -149,7 +149,7 @@ The heart is `align.rs`. For traces of length *n* and *m* it fills a Wagner–Fi
 - deleting or inserting a step costs `1`,
 - pairing steps `a` and `b` costs `1 − similarity(a, b)`, and is only allowed when `similarity ≥ align_floor` (otherwise the optimal script prefers a delete + insert over a nonsensical pairing).
 
-`similarity` is a weighted blend over the fields present on either step: exact match on `role`, and — via a Sørensen–Dice coefficient over character bigrams for text, and a recursive structural score for JSON — fuzzy match on `name`, `content`, and `args`. Steps of different *kind* are incomparable. Backtracking the matrix yields the edit script; each *changed* pairing then gets a nested diff (an inline word-level diff for text, a JSON-path diff for arguments).
+`similarity` is a weighted blend over the fields present on either step: exact match on `role`, and fuzzy match on `name`, `content`, and `args` (a Sørensen–Dice coefficient over character bigrams for text, a recursive structural score for JSON). Steps of different *kind* are incomparable. Backtracking the matrix yields the edit script; each *changed* pairing then gets a nested diff (an inline word-level diff for text, a JSON-path diff for arguments).
 
 ## Configuration
 
@@ -187,13 +187,13 @@ args = 3.0
 
 ## Performance
 
-Alignment is `O(n·m)` in the number of steps. On a laptop (`cargo bench`), a full diff takes roughly **4 ms at 50 steps, 78 ms at 200, and 0.5 s at 500** — comfortably interactive for the traces agents actually produce. Beyond ~1,000 steps the quadratic term dominates; see the roadmap for planned linear-space alignment and bigram-profile precomputation.
+Alignment is `O(n·m)` in the number of steps. On a laptop (`cargo bench`), a full diff takes roughly **4 ms at 50 steps, 78 ms at 200, and 0.5 s at 500**. Beyond ~1,000 steps the quadratic term dominates; see the roadmap for planned linear-space alignment and bigram-profile precomputation.
 
 ## Limitations
 
 - Alignment is `O(n·m)` in time and memory; it is built for traces up to ~1,000 steps, not millions. Hirschberg linear-space alignment and per-step similarity-profile caching are on the roadmap.
 - Similarity is heuristic. The default weights and thresholds are sensible but not magic; tune them via config for your domain.
-- Semantic *equivalence* of free text (paraphrases) is out of scope — `veer` compares surface form after normalization, not meaning via embeddings. (An optional embedding-backed matcher is a candidate for a future release.)
+- Semantic *equivalence* of free text (paraphrases) is out of scope: `veer` compares surface form after normalization, not meaning via embeddings. (An optional embedding-backed matcher is a candidate for a future release.)
 
 ## Roadmap
 
@@ -205,7 +205,7 @@ Alignment is `O(n·m)` in the number of steps. On a laptop (`cargo bench`), a fu
 
 ## Contributing
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). In short: `cargo fmt`, `cargo clippy --all-targets`, and `cargo test` should all be clean.
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). In short: `cargo fmt`, `cargo clippy --all-targets`, and `cargo test` should all be clean.
 
 ## License
 
